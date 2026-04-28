@@ -1,0 +1,26 @@
+const http = require('http');
+
+const data = JSON.stringify({
+    "apiToken": "nsac_token_60798561EAF2C5DCCD604E9D2805D7DEED32CA99CA7F67357CCEA511055F3AADF1AECEA586315251442B5E996B9551CBD9E9CEFAC3EC0EE64026DB747FC67BF8125EE8C608BB9FF1363C704CC8A985143E9FE46FE5AAF4B8EF1F9D7A2222A0B778DEBA1EC3ABBAA43E562A1FB25D6CD48D01D5E3FA874C39D0B76112D10D3BD2"
+});
+
+const options = {
+    hostname: 'localhost',
+    port: 3000,
+    path: '/api/v1/nsac/grades',
+    method: 'GET', // Aqui o Node permite enviar body se usar http.request
+    headers: {
+        'Content-Type': 'application/json',
+        'Content-Length': Buffer.byteLength(data)
+    }
+};
+
+const req = http.request(options, (res) => {
+    let body = '';
+    res.on('data', (chunk) => body += chunk);
+    res.on('end', () => console.log(JSON.parse(body).data.data[0]));
+});
+
+req.on('error', (e) => console.error(e));
+req.write(data); // Escrevendo o body no GET
+req.end();
